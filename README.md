@@ -226,3 +226,22 @@ AI-assisted tools were used during parts of development for coding assistance, d
 - Improve explainability of machine learning predictions.
 - Add recruiter feedback and candidate review functionality.
 - Evaluate fairness and performance across different job roles.
+
+---
+
+## Application Screenshots
+
+### 1. Home Page
+Upload a candidate resume and enter the job description.
+
+![TalentMatch AI Home Page](screenshots/home-page.jpg)
+
+### 2. Candidate Assessment Report
+View the compatibility score and machine learning prediction.
+
+![Candidate Assessment Report](screenshots/assessment-report.jpg)
+
+### 3. Detailed Candidate Analysis
+Review matched skills, missing evidence, and suitability explanations.
+
+![Detailed Candidate Analysis](screenshots/detailed-analysis.jpg)
