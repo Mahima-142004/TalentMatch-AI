@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentMatch AI | Candidate Evaluation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-icon">TM</span>
+            <span>TalentMatch <span class="brand-highlight">AI</span></span>
+        </a>
+        <span class="topbar-label">Intelligent Candidate Evaluation</span>
+    </header>
+
+    <main class="main-container">
+        <section class="hero">
+            <div class="eyebrow">AI-POWERED RECRUITMENT SUPPORT</div>
+            <h1>Find the right fit.<br><span>Beyond the keywords.</span></h1>
+            <p>
+                Evaluate candidate suitability using machine learning,
+                skill evidence, experience indicators and job requirements.
+            </p>
+        </section>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for message in messages %}
+                        <div class="flash-message">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('evaluate_candidate') }}"
+              method="POST"
+              enctype="multipart/form-data"
+              id="evaluationForm">
+
+            <div class="form-grid">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="step-label">STEP 01</span>
+                            <h2>Candidate resume</h2>
+                            <p>Upload a PDF or enter the resume text.</p>
+                        </div>
+                        <span class="panel-icon">01</span>
+                    </div>
+
+                    <label class="field-label" for="resume_pdf">Upload resume PDF</label>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-symbol">↑</div>
+                        <strong>Choose a resume PDF</strong>
+                        <span>or drag and drop it here</span>
+                        <input type="file"
+                               id="resume_pdf"
+                               name="resume_pdf"
+                               accept=".pdf,application/pdf">
+                        <div id="fileName" class="file-name">PDF only · Maximum 10 MB</div>
+                    </div>
+
+                    <div class="or-divider"><span>OR</span></div>
+
+                    <label class="field-label" for="resume_text">Paste resume text</label>
+                    <textarea
+                        id="resume_text"
+                        name="resume_text"
+                        rows="12"
+                        placeholder="Paste the candidate's resume here...&#10;&#10;Include skills, education, work experience and projects where available."></textarea>
+                    <p class="field-hint">If a PDF is uploaded, its extracted text will be used instead.</p>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="step-label">STEP 02</span>
+                            <h2>Job description</h2>
+                            <p>Provide the role and its requirements.</p>
+                        </div>
+                        <span class="panel-icon">02</span>
+                    </div>
+
+                    <label class="field-label" for="job_description">Paste job description</label>
+                    <textarea
+                        id="job_description"
+                        name="job_description"
+                        class="job-textarea"
+                        rows="20"
+                        required
+                        placeholder="Enter the complete job description here...&#10;&#10;Example:&#10;Job Title: Python Developer&#10;&#10;Required Skills: Python, SQL, Flask, REST APIs&#10;&#10;Experience: 2 years&#10;&#10;Education: Bachelor's degree in Computer Science"></textarea>
+                    <p class="field-hint">Include mandatory skills, preferred skills, experience and qualifications when available.</p>
+                </section>
+            </div>
+
+            <div class="submit-section">
+                <div class="privacy-note">
+                    <span>✓</span>
+                    Candidate information is processed locally by this application.
+                </div>
+                <button type="submit" id="evaluateButton">
+                    <span id="buttonText">Evaluate Candidate</span>
+                    <span class="button-arrow">→</span>
+                </button>
+            </div>
+        </form>
+
+        <section class="feature-strip">
+            <div><strong>01</strong><span>Skill comparison</span></div>
+            <div><strong>02</strong><span>ML classification</span></div>
+            <div><strong>03</strong><span>Experience assessment</span></div>
+            <div><strong>04</strong><span>Explainable results</span></div>
+        </section>
+
+        <footer>
+            <p>TalentMatch AI · Machine Learning Candidate Evaluation</p>
+            <p class="footer-note">Decision-support prototype. Final hiring decisions require human review.</p>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

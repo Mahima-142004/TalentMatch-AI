@@ -1,0 +1,14 @@
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+
+backup_before_final_improvements/
+
+data/processed/train_data.parquet
+data/processed/test_data.parquet
+data/processed/train_cleaned.parquet
+data/processed/test_cleaned.parquet

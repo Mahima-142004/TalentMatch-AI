@@ -1,0 +1,7 @@
+label,predicted_label,count
+Potential Fit,No Fit,558
+Good Fit,No Fit,163
+Good Fit,Potential Fit,116
+No Fit,Potential Fit,107
+Potential Fit,Good Fit,47
+No Fit,Good Fit,20

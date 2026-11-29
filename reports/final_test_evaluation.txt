@@ -1,0 +1,31 @@
+TALENTMATCH AI - FINAL TEST EVALUATION
+==================================================
+
+Test records: 3000
+Model: Random Forest
+
+Accuracy: 0.6630
+Macro F1: 0.4826
+Weighted F1: 0.6152
+Balanced Accuracy: 0.4683
+
+CLASSIFICATION REPORT
+               precision    recall  f1-score   support
+
+     Good Fit       0.57      0.24      0.34       367
+       No Fit       0.70      0.93      0.80      1843
+Potential Fit       0.45      0.23      0.31       790
+
+     accuracy                           0.66      3000
+    macro avg       0.58      0.47      0.48      3000
+ weighted avg       0.62      0.66      0.62      3000
+
+CONFUSION MATRIX
+[[  88  163  116]
+ [  20 1716  107]
+ [  47  558  185]]
+
+BASELINE COMPARISON
+Baseline class: No Fit
+Baseline accuracy: 0.6143
+Baseline Macro F1: 0.2537

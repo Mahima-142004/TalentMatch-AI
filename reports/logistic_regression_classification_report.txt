@@ -1,0 +1,9 @@
+               precision    recall  f1-score   support
+
+     Good Fit       0.32      0.68      0.44       173
+       No Fit       0.92      0.77      0.84      1817
+Potential Fit       0.36      0.45      0.40       410
+
+     accuracy                           0.71      2400
+    macro avg       0.53      0.63      0.56      2400
+ weighted avg       0.78      0.71      0.74      2400
